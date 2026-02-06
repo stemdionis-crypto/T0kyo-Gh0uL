@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo Ghoul | Complete Archive</title>
+    <style>
+        /* --- БАЗОВЫЕ СТИЛИ --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #050505; color: #d1d1d1; line-height: 1.6; overflow-x: hidden; }
+
+        /* --- ГЛАВНОЕ МЕНЮ (ФИКСИРОВАННОЕ) --- */
+        nav { 
+            position: fixed; top: 0; width: 100%; padding: 20px 5%; 
+            background: rgba(0,0,0,0.9); display: flex; justify-content: space-between; 
+            align-items: center; z-index: 1000; border-bottom: 1px solid #222;
+        }
+        .logo { font-size: 1.2rem; letter-spacing: 5px; color: #fff; text-transform: uppercase; font-weight: bold; }
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links a { color: #555; text-decoration: none; text-transform: uppercase; font-size: 0.8rem; transition: 0.4s; }
+        .nav-links a:hover { color: #fff; text-shadow: 0 0 10px red; }
+
+        /* --- ГЕРОЙ-СЕКЦИЯ --- */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), #050505), 
+                        url('https://abrakadabra.fun/uploads/posts/2022-03/1647307294_1-abrakadabra-fun-p-tsvetok-gul-oboi-1.png') no-repeat center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        header h1 { font-size: clamp(3rem, 10vw, 8rem); letter-spacing: 25px; color: #fff; text-transform: uppercase; animation: glitch 5s infinite; }
+
+        /* --- ОБЩИЕ СЕКЦИИ --- */
+        section { padding: 100px 10%; border-bottom: 1px solid #111; }
+        .section-title { font-size: 2.5rem; letter-spacing: 10px; text-align: center; margin-bottom: 80px; text-transform: uppercase; color: #fff; border-bottom: 2px solid red; display: table; margin-left: auto; margin-right: auto; padding-bottom: 10px; }
+
+        /* --- БИОГРАФИЯ --- */
+        .bio-container { display: flex; gap: 50px; align-items: flex-start; flex-wrap: wrap; }
+        .bio-text { flex: 1; min-width: 300px; }
+        .bio-text h3 { color: #fff; margin-bottom: 15px; border-left: 3px solid red; padding-left: 15px; letter-spacing: 3px; }
+        .bio-text p { margin-bottom: 25px; text-align: justify; color: #999; font-size: 1.1rem; }
+        .bio-image-main { width: 400px; border: 1px solid #222; filter: grayscale(1); transition: 1s; }
+        .bio-image-main:hover { filter: grayscale(0); border-color: red; }
+
+        /* --- ГРИД ПЕРСОНАЖЕЙ (6 КАРТОЧЕК) --- */
+        .char-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .char-card { background: #0a0a0a; border: 1px solid #111; transition: 0.4s; padding-bottom: 20px; text-align: center; overflow: hidden; }
+        .char-card:hover { border-color: red; transform: translateY(-10px); }
+        .char-card img { width: 100%; height: 350px; object-fit: cover; filter: grayscale(1); transition: 0.5s; }
+        .char-card:hover img { filter: grayscale(0); }
+        .char-card h3 { margin: 20px 0 10px; color: #fff; letter-spacing: 2px; }
+        .char-card p { font-size: 0.85rem; color: #666; padding: 0 15px; }
+
+        /* --- ПОЛНАЯ ИСТОРИЯ (ГЛАВЫ) --- */
+        .history-container { display: flex; flex-direction: column; gap: 100px; }
+        .history-item { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+        .history-item:nth-child(even) { flex-direction: row-reverse; }
+        .history-img { width: 45%; min-width: 300px; border: 1px solid #333; filter: grayscale(1); transition: 0.8s; cursor: pointer; }
+        .history-img:hover { filter: grayscale(0); border-color: red; }
+        .history-info { flex: 1; }
+        .history-info h3 { color: red; font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* --- ТИПЫ КАГУНЕ (НОВАЯ СЕКЦИЯ) --- */
+        .kagune-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .kagune-box { padding: 30px; border: 1px dashed #333; transition: 0.3s; }
+        .kagune-box:hover { border-style: solid; border-color: red; background: #0f0000; }
+        .kagune-box h4 { color: #fff; margin-bottom: 10px; letter-spacing: 2px; }
+
+        /* --- СПЕЦ-ЭФФЕКТЫ --- */
+        #counter { position: fixed; bottom: 20px; left: 20px; color: red; font-size: 2rem; z-index: 100; font-weight: bold; text-shadow: 0 0 10px rgba(255,0,0,0.5); }
+        .blood-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 0, 0, 0.2); pointer-events: none; z-index: 2000; display: none; }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px red; }
+            20% { text-shadow: -2px -2px blue; }
+            40% { text-shadow: 2px -2px red; }
+            100% { text-shadow: 2px 2px red; }
+        }
+
+        footer { padding: 80px; text-align: center; color: #333; font-size: 0.9rem; letter-spacing: 5px; border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+    <div id="counter">1000</div>
+    <div class="blood-overlay" id="blood"></div>
+
+    <nav>
+        <div class="logo">KANEKI / ARCHIVE</div>
+        <ul class="nav-links">
+            <li><a href="#bio">Досье</a></li>
+            <li><a href="#history">История</a></li>
+            <li><a href="#chars">Окружение</a></li>
+            <li><a href="#kagune">Кагуне</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="overlay"></div>
+        <h1>GHOUL</h1>
+        <p style="z-index: 5; letter-spacing: 5px;">ЭНЦИКЛОПЕДИЯ ТРАГЕДИИ</p>
+    </header>
+
+    <section id="bio">
+        <h2 class="section-title">Досье: Кен Канеки</h2>
+        <div class="bio-container">
+            <div class="bio-text">
+                <h3>ЛИЧНОСТЬ</h3>
+                <p>Кен Канеки (金木 研) — изначально скромный студент. Его жизнь разделилась на «до» и «после» в тот вечер, когда свидание с прекрасной девушкой обернулось кровавой трагедией. Он стал уникальным существом, мостом между двумя мирами, которые ненавидят друг друга.</p>
+                <h3>ТРАНСФОРМАЦИЯ</h3>
+                <p>Его тело было перестроено. Черные волосы побелели от невыносимых пыток, а разум научился принимать тьму, чтобы защитить свет. Канеки — это символ того, как мир ломает самых добрых людей, превращая их в своих королей.</p>
+            </div>
+            <img src="https://zefirka.club/uploads/posts/2023-01/1674467280_zefirka-club-p-belie-volosi-ded-insaid-19.jpg" class="bio-image-main">
+        </div>
+    </section>
+
+    <section id="history">
+        <h2 class="section-title">Хронология</h2>
+        <div class="history-container">
+            
+            <div class="history-item">
+                <img src="https://pbs.twimg.com/media/DZ4jZgaXUAEaWlR.jpg" class="history-img">
+                <div class="history-info">
+                    <h3>Глава 1: Невинность</h3>
+                    <p>Студент филологического факультета, любящий книги Такацуки Сэн. Он не знал, что за ним уже наблюдает хищник.</p>
+                </div>
+            </div>
+
+            <div class="history-item">
+                <img src="https://preview.redd.it/am-i-the-only-one-who-felt-bad-for-rizes-tragic-fate-v0-c81z0rcfq92f1.jpg?width=528&format=pjpg&auto=webp&s=b4d350343171f06d76b41dfb6ee75134471d2432" class="history-img">
+                <div class="history-info">
+                    <h3>Глава 2: Плод познания</h3>
+                    <p>Встреча с Ризе. Сладкий аромат смерти и первая пересадка органов, навсегда стершая грань между человеком и монстром.</p>
+                </div>
+            </div>
+
+            <div class="history-item">
+                <img src="https://static.wikia.nocookie.net/tokyoghoul/images/8/80/Rize_and_Kaneki.png/revision/latest?cb=20141204185436&path-prefix=ru" class="history-img" id="chair-trigger">
+                <div class="history-info">
+                    <h3>Глава 3: Ломка (Стул)</h3>
+                    <p>10 дней пыток. Стук сколопендры в ушах. Момент, когда Кен съел свой страх и стал самим собой. (Нажми на фото)</p>
+                </div>
+            </div>
+
+            <div class="history-item">
+                <img src="https://abrakadabra.fun/uploads/posts/2022-01/1641262270_1-abrakadabra-fun-p-fon-dlya-rabochego-stola-ded-insaid-1.jpg" class="history-img">
+                <div class="history-info">
+                    <h3>Глава 4: Пробуждение</h3>
+                    <p>Белые волосы, хруст пальцев и ледяной взгляд. Мир узнал Одноглазого Гуля, который больше не будет жертвой.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="kagune">
+        <h2 class="section-title">Классификация RC-клеток</h2>
+        <div class="kagune-grid">
+            <div class="kagune-box"><h4>УКАКУ</h4><p>Крылья. Высокая скорость, малая выносливость.</p></div>
+            <div class="kagune-box"><h4>КОКАКУ</h4><p>Броня. Высокая защита, тяжелый вес.</p></div>
+            <div class="kagune-box"><h4>РИНКАКУ</h4><p>Щупальца. Огромная мощь и регенерация. (Тип Канеки)</p></div>
+            <div class="kagune-box"><h4>БИКАКУ</h4><p>Хвост. Баланс между силой и скоростью.</p></div>
+        </div>
+    </section>
+
+    <section id="chars">
+        <h2 class="section-title">Персонажи</h2>
+        <div class="char-grid">
+            <div class="char-card">
+                <img src="https://i.pinimg.com/564x/f0/41/40/f0414055d75729f03d4e8c8fa58a133a.jpg" alt="Тока">
+                <h3>Тока Киришима</h3>
+                <p>Тот, кто научил его есть «человеческую» еду. Свет в его тьме.</p>
+            </div>
+            <div class="char-card">
+                <img src="https://citaty.info/files/portraits/kotaro-amon.jpg" alt="Амон">
+                <h3>Котаро Амон</h3>
+                <p>Справедливость CCG. Человек, искавший правду в мире монстров.</p>
+            </div>
+            <div class="char-card">
+                <img src="https://static.wikia.nocookie.net/tokyoghoul/images/1/11/Younger_Tsukiyama.png" alt="Цукияма">
+                <h3>Шу Цукияма</h3>
+                <p>Гурман. Одержимый вкусом Канеки аристократ.</p>
+            </div>
+            <div class="char-card">
+                <img src="https://static.wikia.nocookie.net/character-power/images/1/13/%D0%A1%D1%83%D0%B7%D1%83%D1%8F_%D0%94%D0%B6%D1%83%D0%B7%D0%BE2.png/revision/latest?cb=20170820085913&path-prefix=ru" alt="Джузо">
+                <h3>Джузо Судзуя</h3>
+                <p>Безумный гений CCG. Ребенок, не знающий боли.</p>
+            </div>
+            <div class="char-card">
+                <img src="https://static.wikia.nocookie.net/tokyoghoul/images/f/f2/Uta_surprising_Kaneki.png/revision/latest?cb=20141201084216&path-prefix=ru" alt="Ута">
+                <h3>Ута</h3>
+                <p>Мастер масок. Тот, кто скрывает лицо за татуировками.</p>
+            </div>
+            <div class="char-card">
+                <img src="https://shikimori.one/system/characters/original/103415.jpg" alt="Хайде">
+                <h3>Хидэёши Нагачика</h3>
+                <p>Лучший друг. Единственная нить, связывающая Кена с людьми.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>PROJECT_GHOUL // DATABASE ACCESS GRANTED // 2026</p>
+    </footer>
+
+    <script>
+        // Счетчик 1000-7
+        let c = 1000;
+        setInterval(() => {
+            if(c > 7) c -= 7; else c = 1000;
+            document.getElementById('counter').innerText = c;
+        }, 600);
+
+        // Эффект на стул
+        document.getElementById('chair-trigger').addEventListener('click', () => {
+            const blood = document.getElementById('blood');
+            blood.style.display = 'block';
+            setTimeout(() => { blood.style.display = 'none'; }, 600);
+            alert("Сколько будет 1000 минус 7?");
+        });
+    </script>
+</body>
+</html>
